@@ -98,6 +98,20 @@ npm i -g vercel
 vercel
 ```
 
+### CI/CD (GitHub Actions + Vercel)
+
+A GitHub Actions workflow at `.github/workflows/vercel.yml` now lint/builds every push and PR to `main`, then deploys to Vercel.
+
+Set these GitHub secrets before merging:
+
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+- `VERCEL_TOKEN` (from Vercel account settings)
+
+Optional: add environment variables in Vercel (Project Settings → Environment Variables); `vercel pull` will fetch them during CI.
+
+Triggers: push or pull request against `main`.
+
 ## Tech Stack
 
 - **Next.js 14** - React framework
