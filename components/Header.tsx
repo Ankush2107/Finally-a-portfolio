@@ -1,12 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,8 +18,21 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    // Prevent body scroll when mobile menu is open
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    setMobileMenuOpen(false);
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -36,25 +51,26 @@ const Header = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#87CEEB]/80 backdrop-blur-md" : "bg-transparent"
+        scrolled ? "bg-[antiquewhite]/80 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="flex items-center gap-2 text-sm"
+            className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
           >
             <span>©</span>
             <div className="flex flex-col">
-              <span className="text-xs opacity-80">Code by</span>
-              <span className="font-semibold">{portfolioData.personal.name}</span>
+              <span className="text-[10px] sm:text-xs opacity-80">Code by</span>
+              <span className="font-semibold text-xs sm:text-sm">{portfolioData.personal.name}</span>
             </div>
           </motion.div>
 
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navItems.map((item, index) => (
               <motion.a
                 key={item.name}
@@ -77,6 +93,7 @@ const Header = () => {
             ))}
           </nav>
 
+          {/* Desktop CTA Button */}
           <motion.a
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}
@@ -85,7 +102,7 @@ const Header = () => {
             transition={{ delay: 0.5, type: "spring" }}
             whileHover={{ scale: 1.05, x: 3 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
+            className="hidden lg:flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
           >
             <span>Let&apos;s Talk</span>
             <motion.svg
@@ -106,8 +123,102 @@ const Header = () => {
               />
             </motion.svg>
           </motion.a>
+
+          {/* Mobile Menu Button */}
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 hover:opacity-70 transition-opacity"
+            aria-label="Toggle menu"
+          >
+            <AnimatePresence mode="wait">
+              {mobileMenuOpen ? (
+                <motion.div
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <X size={24} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Menu size={24} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="lg:hidden bg-[antiquewhite]/95 backdrop-blur-md border-t border-white/20"
+          >
+            <nav className="px-4 py-6 space-y-4">
+              {navItems.map((item, index) => (
+                <motion.a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ delay: index * 0.1, type: "spring" }}
+                  whileTap={{ scale: 0.95 }}
+                  className="block text-base font-medium hover:opacity-70 transition-opacity py-2"
+                >
+                  {item.name}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, "#contact")}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ delay: 0.3, type: "spring" }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 text-base font-medium hover:opacity-70 transition-opacity py-2 mt-4"
+              >
+                <span>Let&apos;s Talk</span>
+                <motion.svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  animate={{ x: [0, 3, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+                >
+                  <path
+                    d="M6 12L10 8L6 4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </motion.svg>
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 };

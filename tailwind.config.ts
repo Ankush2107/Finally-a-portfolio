@@ -9,8 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#87CEEB", // Sky blue
-        foreground: "#FFFFFF", // White
+        background: "antiquewhite", // Antiquewhite
+        foreground: "#000000", // Black
+        accent: {
+          orange: "#FF6B35", // Vibrant orange
+          "orange-light": "#FF8C5A",
+          "orange-dark": "#E55A2B",
+        },
       },
       animation: {
         "fade-in": "fadeIn 0.6s ease-in-out",

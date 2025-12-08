@@ -36,7 +36,7 @@ const Loader = ({ onComplete }: { onComplete: () => void }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#87CEEB]"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[antiquewhite]"
         >
           <motion.div className="text-center relative">
             <AnimatePresence mode="wait">
@@ -61,7 +61,7 @@ const Loader = ({ onComplete }: { onComplete: () => void }) => {
                     type: "spring",
                     stiffness: 100,
                   }}
-                  className="text-6xl md:text-8xl font-bold text-white drop-shadow-lg"
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-black drop-shadow-lg px-4"
                 >
                   Hello👋
                 </motion.h1>
@@ -87,7 +87,7 @@ const Loader = ({ onComplete }: { onComplete: () => void }) => {
                     type: "spring",
                     stiffness: 100,
                   }}
-                  className="text-5xl md:text-7xl font-bold text-white drop-shadow-lg"
+                  className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-black drop-shadow-lg px-4"
                 >
                   {texts[1]}
                 </motion.h1>
@@ -113,7 +113,7 @@ const Loader = ({ onComplete }: { onComplete: () => void }) => {
                     type: "spring",
                     stiffness: 100,
                   }}
-                  className="text-4xl md:text-6xl font-bold text-white px-6 drop-shadow-lg"
+                  className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-black px-4 sm:px-6 drop-shadow-lg"
                 >
                   {texts[2]}
                 </motion.h1>

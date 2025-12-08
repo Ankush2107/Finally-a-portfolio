@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Github } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
@@ -27,20 +28,37 @@ const Technologies = () => {
   const aboutText = portfolioData.about;
 
   return (
-    <section id="about" className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
+    <section id="about" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative overflow-hidden">
+      {/* Orange Dots Background Pattern */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="absolute top-1/2 right-10 -translate-y-1/2 w-52 h-52 sm:w-72 sm:h-72 md:w-96 md:h-96 opacity-10 pointer-events-none"
+      >
+        <Image
+          src="/orange_dots.png"
+          alt="Orange dots pattern"
+          fill
+          className="object-contain"
+          style={{ mixBlendMode: "multiply" }}
+        />
+      </motion.div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-sm opacity-80 mb-8"
+          className="text-xs sm:text-sm opacity-80 mb-6 sm:mb-8"
         >
           Technologies, topics, or tools that I worked with
         </motion.p>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="space-y-8">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
+          <div className="space-y-6 sm:space-y-8">
             {techCategories.map((category, index) => (
               <motion.div
                 key={category.title}
@@ -56,7 +74,7 @@ const Technologies = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 + 0.1 }}
-                  className="text-xl font-semibold mb-2"
+                  className="text-lg sm:text-xl font-semibold mb-2"
                 >
                   {category.title}
                 </motion.h2>
@@ -65,7 +83,7 @@ const Technologies = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 + 0.2 }}
-                  className="text-sm opacity-80"
+                  className="text-xs sm:text-sm opacity-80 leading-relaxed"
                 >
                   {category.tech}
                 </motion.p>
@@ -82,7 +100,7 @@ const Technologies = () => {
               transition={{ delay: 0.4, duration: 0.6, type: "spring" }}
               whileHover={{ scale: 1.05, x: 5 }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
+              className="flex items-center gap-2 text-xs sm:text-sm opacity-80 hover:opacity-100 transition-opacity"
             >
               <motion.div
                 whileHover={{ rotate: [0, -15, 15, -15, 0] }}
@@ -94,13 +112,13 @@ const Technologies = () => {
             </motion.a>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, type: "spring" }}
-              className="text-base leading-relaxed"
+              className="text-sm sm:text-base leading-relaxed"
             >
               {aboutText[0].split("feel")[0]}
               <motion.em
@@ -114,7 +132,7 @@ const Technologies = () => {
               </motion.em>
               {aboutText[0].split("feel")[1]}
             </motion.p>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {aboutText.slice(1).map((text, index) => (
                 <motion.p
                   key={index}
@@ -128,7 +146,7 @@ const Technologies = () => {
                     stiffness: 100,
                   }}
                   whileHover={{ x: 5 }}
-                  className="text-base leading-relaxed opacity-90 cursor-default"
+                  className="text-sm sm:text-base leading-relaxed opacity-90 cursor-default"
                 >
                   {text}
                 </motion.p>
